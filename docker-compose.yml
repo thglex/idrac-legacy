@@ -5,19 +5,19 @@ services:
     image: domistyle/idrac6
     restart: always
     ports:
-      - 5800:5800
-      - 5900:5900
+      - "${IDRAC1_WEB_PORT:-5800}:5800"
+      - "${IDRAC1_VNC_PORT:-5900}:5900"
     environment:
-      - IDRAC_HOST=idrac1.example.org
-      - IDRAC_USER=root
-      - IDRAC_PASSWORD=1234
+      - IDRAC_HOST=${IDRAC1_HOST}
+      - IDRAC_USER=${IDRAC1_USER}
+      - IDRAC_PASSWORD=${IDRAC1_PASSWORD}
     # Experimental! To directly mount an iso as iDRAC virtual media, 
     # uncomment the below and set to a filename that appears in /vmedia
       # - VIRTUAL_ISO=name_of_iso.iso
     volumes:
-      - /path/to/app/idrac1:/app
-      - /path/to/media:/vmedia
-      - /path/to/screenshots:/screenshots
+      - ${APP_PATH:-./app}/idrac1:/app
+      - ${MEDIA_PATH:-./media}:/vmedia
+      - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
   idrac2:
     image: domistyle/idrac6
     restart: always
@@ -29,9 +29,9 @@ services:
       - idrac_user
       - idrac_password
     volumes:
-      - /path/to/app/idrac2:/app
-      - /path/to/media:/vmedia
-      - /path/to/screenshots:/screenshots
+      - ${APP_PATH:-./app}/idrac2:/app
+      - ${MEDIA_PATH:-./media}:/vmedia
+      - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
 secrets:
   idrac_host:
     file: ./idrac_host.txt
