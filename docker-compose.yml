@@ -15,7 +15,7 @@ services:
     # uncomment the below and set to a filename that appears in /vmedia
       # - VIRTUAL_ISO=name_of_iso.iso
     volumes:
-      - /path/to/app:/app
+      - /path/to/app/idrac1:/app
       - /path/to/media:/vmedia
       - /path/to/screenshots:/screenshots
   idrac2:
@@ -29,7 +29,7 @@ services:
       - idrac_user
       - idrac_password
     volumes:
-      - /path/to/app:/app
+      - /path/to/app/idrac2:/app
       - /path/to/media:/vmedia
       - /path/to/screenshots:/screenshots
 secrets:
