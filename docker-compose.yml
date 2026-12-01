@@ -18,6 +18,7 @@ services:
       - ${APP_PATH:-./app}/idrac1:/app
       - ${MEDIA_PATH:-./media}:/vmedia
       - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
+
   idrac2:
     image: domistyle/idrac6
     restart: always
