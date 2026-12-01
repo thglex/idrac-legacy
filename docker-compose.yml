@@ -22,20 +22,13 @@ services:
     image: domistyle/idrac6
     restart: always
     ports:
-      - 5801:5800
-      - 5901:5900
-    secrets:
-      - idrac_host
-      - idrac_user
-      - idrac_password
+      - "${IDRAC2_WEB_PORT:-5801}:5800"
+      - "${IDRAC2_VNC_PORT:-5901}:5900"
+    environment:
+      - IDRAC_HOST=${IDRAC2_HOST}
+      - IDRAC_USER=${IDRAC2_USER}
+      - IDRAC_PASSWORD=${IDRAC2_PASSWORD}
     volumes:
       - ${APP_PATH:-./app}/idrac2:/app
       - ${MEDIA_PATH:-./media}:/vmedia
       - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
-secrets:
-  idrac_host:
-    file: ./idrac_host.txt
-  idrac_user:
-    file: ./idrac_user.txt
-  idrac_password:
-    file: ./idrac_password.txt
