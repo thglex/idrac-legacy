@@ -1,4 +1,4 @@
-# iDRAC 6 dockerized
+# iDRAC Legacy dockerized
 
 <img src="https://i.imgur.com/Sg6qYtT.png" alt="Web interface" width="100%" />
 
@@ -10,7 +10,7 @@
 
 ## About
 
-Allows access to the iDRAC 6 console without installing Java or messing with Java Web Start. Java is only run inside of the container and access is provided via web interface or directly with VNC.
+Allows access to the legacy iDRAC consoles (tested on iDRAC 6 and 7) without installing Java or messing with Java Web Start. Java is only run inside of the container and access is provided via web interface or directly with VNC.
 
 Container is based on [baseimage-gui](https://github.com/jlesage/docker-baseimage-gui) by [jlesage](https://github.com/jlesage)
 
