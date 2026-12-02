@@ -74,7 +74,7 @@ Create the folders and your settings file, then start the containers:
 mkdir -p app/idrac1 app/idrac2 media screenshots
 cp .env.example .env
 chmod 600 .env
-docker compose up -d
+docker compose up -d idrac1
 ```
 
 `APP_PATH`, `MEDIA_PATH` and `SCREENSHOTS_PATH` in `.env` change the base folders. `.env` also holds the host, user, password and ports of each iDRAC.
