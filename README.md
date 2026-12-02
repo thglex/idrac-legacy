@@ -128,6 +128,14 @@ Pick the session of type `Virtual Console`; the IP address column shows where it
 While troubleshooting, set `restart: "no"` on the service to stop the restart loop, which opens a new session on every attempt. Then start the container again.
 
 
+### Known iDRAC 7 limitations
+
+Observed on an iDRAC 7 with the Java client 5.01.01:
+
+* **Certificate dialog.** At start the client asks "The native library failed to load. The certificate cannot be verified. Do you want to run the application?". The client calls a native certificate validation method that the libraries served by this iDRAC do not provide (`UnsatisfiedLinkError` in the container log). Click **Run** to continue; the console works afterwards. The dialog times out if nobody answers, which closes the client and restarts the container.
+* **Virtual Media.** "The Virtual Media native library failed to load" is shown and Virtual Media is not available. The cause is not known yet.
+
+
 ## Issues & limitations
 
 * ~Libraries are not loaded correctly~
