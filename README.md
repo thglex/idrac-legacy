@@ -112,6 +112,22 @@ Host idrac-legacy
 Then run `ssh idrac-legacy`. This combination worked on an iDRAC 7; other firmware versions may need different algorithms. It re-enables weak algorithms, so do not apply it to other hosts.
 
 
+### Stale Virtual Console session
+
+On an iDRAC 7, a Virtual Console session left open by a client that was closed abruptly stayed active for many hours. The next start showed "A session to this device already exists" and the container kept restarting: the container stops whenever the Java client exits, and `restart: always` starts it again.
+
+Log in over SSH (see above), list the sessions and close the stale one:
+
+```
+racadm getssninfo
+racadm closessn -i <SSNID>
+```
+
+Pick the session of type `Virtual Console`; the IP address column shows where it came from. Avoid `racadm closessn -a`: it closes every session, including other administrators and your own SSH session.
+
+While troubleshooting, set `restart: "no"` on the service to stop the restart loop, which opens a new session on every attempt. Then start the container again.
+
+
 ## Issues & limitations
 
 * ~Libraries are not loaded correctly~
