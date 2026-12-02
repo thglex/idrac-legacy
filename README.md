@@ -140,13 +140,13 @@ Pick the session of type `Virtual Console`; the IP address column shows where it
 While troubleshooting, set `restart: "no"` on the service to stop the restart loop, which opens a new session on every attempt. Then start the container again.
 
 
-### Known iDRAC 7 limitations
+### Certificate dialog on iDRAC 7
 
-Observed on an iDRAC 7 with the Java client 5.01.01:
+At start the client may ask "The connection to <host> is untrusted. Do you want to run the application?", with a reason such as "Certificate has expired". The default certificate of the iDRAC 7 tested here is self-signed and expired, and its owner does not match the address used to connect, so the client cannot trust it. Click **Run** to continue. If nobody answers, the dialog times out, the client closes and the container stops (and starts again when `restart: always` is set).
 
-* **Certificate dialog.** At start the client asks "The native library failed to load. The certificate cannot be verified. Do you want to run the application?". The client calls a native certificate validation method that the libraries served by this iDRAC do not provide (`UnsatisfiedLinkError` in the container log). Click **Run** to continue; the console works afterwards. The dialog times out if nobody answers, which closes the client and restarts the container.
-* **Virtual Media.** "The Virtual Media native library failed to load" is shown and Virtual Media is not available. The cause is not known yet.
+### Virtual Media on iDRAC 7
 
+The iDRAC 7 client needs the native library from `avctVMAPI_DLLLinux64.jar`, which the container downloads when the iDRAC serves it. Older versions of this container did not download it and showed "The Virtual Media native library failed to load". That message no longer appears, but the console menu bar of the iDRAC 7 tested here has no Virtual Media entry (the iDRAC 6 tested has one). Virtual Media has not been verified on iDRAC 7.
 
 ## Issues & limitations
 
