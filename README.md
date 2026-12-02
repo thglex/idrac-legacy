@@ -16,7 +16,7 @@ Container is based on [baseimage-gui](https://github.com/jlesage/docker-baseimag
 
 # Usage
 
-See the docker-compose [here](https://github.com/DomiStyle/docker-idrac6/blob/master/docker-compose.yml) or use this command:
+Copy `.env.example` to `.env`, adjust it and start the containers defined in the [docker-compose.yml](docker-compose.yml) of this repository (see [Folder layout](#folder-layout)). The file defines two containers, `idrac1` and `idrac2`; start only the ones you need, for example `docker compose up -d idrac1`. You can also use this command:
 ```
 docker run -d \
   -p 5800:5800 \
