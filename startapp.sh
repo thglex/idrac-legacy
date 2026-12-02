@@ -95,6 +95,15 @@ if [ ! -f lib/avctVMLinux64.jar ]; then
     fi
 fi
 
+if [ ! -f lib/avctVMAPI_DLLLinux64.jar ]; then
+    echo "Downloading avctVMAPI_DLLLinux64 (iDRAC 7 and later)"
+
+    if ! wget -O lib/avctVMAPI_DLLLinux64.jar https://${IDRAC_HOST}:${IDRAC_PORT}/software/avctVMAPI_DLLLinux64.jar --no-check-certificate; then
+        echo "avctVMAPI_DLLLinux64.jar is not available on this iDRAC, skipping"
+        rm -f lib/avctVMAPI_DLLLinux64.jar
+    fi
+fi
+
 cd lib
 
 if [ ! -f lib/avctKVMIOLinux64.so ]; then
@@ -107,6 +116,12 @@ if [ ! -f lib/avctVMLinux64.so ]; then
     echo "Extracting avctVMLinux64"
 
     jar -xf avctVMLinux64.jar
+fi
+
+if [ -f avctVMAPI_DLLLinux64.jar ] && [ ! -f libVMAPI_DLL.so ]; then
+    echo "Extracting avctVMAPI_DLLLinux64"
+
+    jar -xf avctVMAPI_DLLLinux64.jar
 fi
 
 cd /app
