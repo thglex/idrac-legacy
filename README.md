@@ -93,6 +93,25 @@ rm -rf app/idrac1/*
 docker compose start idrac1
 ```
 
+## Troubleshooting
+
+### Logging in to a legacy iDRAC over SSH
+
+Old iDRAC firmware only offers SSH algorithms that current OpenSSH clients disable, and the connection fails with errors such as `no matching host key type found` or `no matching MAC found`. Enable the old algorithms for that host only, for example in `~/.ssh/config`:
+
+```
+Host idrac-legacy
+  HostName idrac1.example.org
+  User root
+  HostKeyAlgorithms +ssh-rsa
+  KexAlgorithms +diffie-hellman-group14-sha1
+  MACs +hmac-sha1
+  Ciphers +aes128-cbc
+```
+
+Then run `ssh idrac-legacy`. This combination worked on an iDRAC 7; other firmware versions may need different algorithms. It re-enables weak algorithms, so do not apply it to other hosts.
+
+
 ## Issues & limitations
 
 * ~Libraries are not loaded correctly~
