@@ -3,7 +3,7 @@ version: '3.1'
 services:
   idrac1:
     build: .
-    image: idrac-legacy
+    image: thglex/idrac-legacy
     restart: always
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:${IDRAC1_WEB_PORT:-5800}:5800"
@@ -22,7 +22,7 @@ services:
 
   idrac2:
     build: .
-    image: idrac-legacy
+    image: thglex/idrac-legacy
     restart: always
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:${IDRAC2_WEB_PORT:-5801}:5800"
