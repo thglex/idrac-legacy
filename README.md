@@ -109,6 +109,10 @@ Create the files with your editor to keep the password out of your shell history
 
 The web interface (port 5800) and the VNC server (port 5900) have no login of their own, and the container is already logged in to the iDRAC: **anyone who can reach these ports gets the server console.** The compose files therefore publish them on `127.0.0.1` only. Set `BIND_ADDRESS` in `.env` to listen on another address, and only do that on a network you trust, or behind a VPN or an authenticating reverse proxy. The base image also has password and TLS options, see its [environment variables](https://github.com/jlesage/docker-baseimage-gui#environment-variables).
 
+The image removes the Java security restrictions (`java.security`) so that the Java client can talk to the old TLS versions and algorithms of legacy iDRAC firmware. Use it only against iDRACs on networks you control.
+
+The image is built for `linux/amd64` only.
+
 ## Troubleshooting
 
 ### Logging in to a legacy iDRAC over SSH
