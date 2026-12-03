@@ -19,8 +19,8 @@ Container is based on [baseimage-gui](https://github.com/jlesage/docker-baseimag
 Copy `.env.example` to `.env`, adjust it and start the containers defined in the [docker-compose.yml](docker-compose.yml) of this repository (see [Folder layout](#folder-layout)). The file defines two containers, `idrac1` and `idrac2`; start only the ones you need, for example `docker compose up -d idrac1`. You can also use this command:
 ```
 docker run -d \
-  -p 5800:5800 \
-  -p 5900:5900 \
+  -p 127.0.0.1:5800:5800 \
+  -p 127.0.0.1:5900:5900 \
   -e IDRAC_HOST=idrac1.example.org \
   -e IDRAC_USER=root \
   -e IDRAC_PASSWORD=1234 \
@@ -104,6 +104,10 @@ docker compose -f docker-compose.secrets.example.yml up -d
 ```
 
 Create the files with your editor to keep the password out of your shell history. The container user (`USER_ID`, see [Folder layout](#folder-layout)) must be able to read them.
+
+## Security
+
+The web interface (port 5800) and the VNC server (port 5900) have no login of their own, and the container is already logged in to the iDRAC: **anyone who can reach these ports gets the server console.** The compose files therefore publish them on `127.0.0.1` only. Set `BIND_ADDRESS` in `.env` to listen on another address, and only do that on a network you trust, or behind a VPN or an authenticating reverse proxy. The base image also has password and TLS options, see its [environment variables](https://github.com/jlesage/docker-baseimage-gui#environment-variables).
 
 ## Troubleshooting
 
