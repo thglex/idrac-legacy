@@ -1,6 +1,6 @@
 FROM jlesage/baseimage-gui:debian-13-v4
 
-ENV APP_NAME="iDRAC 6"  \
+ENV APP_NAME="iDRAC Legacy"  \
     IDRAC_PORT=443      \
     DISPLAY_WIDTH=1281   \
     DISPLAY_HEIGHT=1045
