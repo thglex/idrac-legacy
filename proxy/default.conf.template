@@ -1,0 +1,12 @@
+# Web proxy for iDRACs that only speak old TLS. The nginx image replaces
+# ${IDRAC_HOST} when the container starts. See docs/web-proxy.md.
+server {
+    listen 8080;
+
+    location / {
+        proxy_pass https://${IDRAC_HOST};
+        proxy_ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+        proxy_ssl_ciphers 'HIGH:AES128-SHA:AES256-SHA:@SECLEVEL=0';
+        proxy_ssl_verify off;
+    }
+}
