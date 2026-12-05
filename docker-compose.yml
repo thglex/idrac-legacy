@@ -35,3 +35,25 @@ services:
       - ${APP_PATH:-./app}/idrac2:/app
       - ${MEDIA_PATH:-./media}:/vmedia
       - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
+
+  idrac1-web:
+    image: nginx:stable
+    profiles: ["web-proxy"]
+    restart: always
+    ports:
+      - "127.0.0.1:${IDRAC1_PROXY_PORT:-8081}:8080"
+    environment:
+      - IDRAC_HOST=${IDRAC1_HOST}
+    volumes:
+      - ./proxy/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+
+  idrac2-web:
+    image: nginx:stable
+    profiles: ["web-proxy"]
+    restart: always
+    ports:
+      - "127.0.0.1:${IDRAC2_PROXY_PORT:-8082}:8080"
+    environment:
+      - IDRAC_HOST=${IDRAC2_HOST}
+    volumes:
+      - ./proxy/default.conf.template:/etc/nginx/templates/default.conf.template:ro
