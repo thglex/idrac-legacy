@@ -57,6 +57,7 @@ Make sure the container user has read & write permission to these folders on the
 * [Docker secrets](docs/docker-secrets.md): pass the iDRAC credentials as files instead of environment variables
 * [Troubleshooting](docs/troubleshooting.md): SSH to legacy iDRACs, stale sessions, the certificate dialog and Virtual Media
 * [Security](docs/security.md): exposure of the console, Java security restrictions and sharing a container with a team
+* [Web proxy](docs/web-proxy.md): open the web interface of iDRACs that only speak old TLS
 
 ## Security
 
