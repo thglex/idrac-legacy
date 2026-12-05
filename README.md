@@ -16,7 +16,7 @@ Container is based on [baseimage-gui](https://github.com/jlesage/docker-baseimag
 
 # Usage
 
-Copy `.env.example` to `.env`, adjust it and start the containers defined in the [docker-compose.yml](docker-compose.yml) of this repository (see [Folder layout](#folder-layout)). The file defines two containers, `idrac1` and `idrac2`; start only the ones you need, for example `docker compose up -d idrac1`. You can also use this command:
+Copy `.env.example` to `.env`, adjust it and start the containers defined in the [docker-compose.yml](docker-compose.yml) of this repository (see [Folder layout](docs/folder-layout.md)). The file defines two containers, `idrac1` and `idrac2`; start only the ones you need, for example `docker compose up -d idrac1`. You can also use this command:
 ```
 docker run -d \
   -p 127.0.0.1:5800:5800 \
@@ -45,53 +45,15 @@ The web interface will be available on port 5800 while the VNC server can be acc
 
 | Path       | Description                                  | Required |
 |------------|----------------------------------------------|----------|
-|`/app`| Libraries downloaded from your iDRAC instance will be stored here. Add a volume to cache those files for a faster container startup. Use a separate folder for each container, see [Folder layout](#folder-layout). | No |
+|`/app`| Libraries downloaded from your iDRAC instance will be stored here. Add a volume to cache those files for a faster container startup. Use a separate folder for each container, see [Folder layout](docs/folder-layout.md). | No |
 |`/vmedia`| Can be used to allow virtual media to be mounted. | No |
 |`/screenshots`| Screenshots taken from the virtual console can be stored here. | No |
 
 Make sure the container user has read & write permission to these folders on the host. [More info here](https://github.com/jlesage/docker-baseimage-gui#usergroup-ids).
 
-## Folder layout
+## Documentation
 
-On its first start the container downloads the Java client (`avctKVM.jar`) and the native libraries from your iDRAC and keeps them in `/app`. On the next starts it reuses whatever is already there. These files differ between iDRAC generations and firmware versions, so **each container needs its own `/app` folder**. Sharing one folder between containers that point to different iDRACs made the console fail, because the later containers reused files downloaded from another iDRAC.
-
-Recommended layout, the one `docker-compose.yml` expects:
-
-```
-.
-├── docker-compose.yml
-├── .env                  # your settings, never commit this file
-├── app/
-│   ├── idrac1/           # libraries downloaded from the first iDRAC
-│   └── idrac2/           # libraries downloaded from the second iDRAC
-├── media/                # ISO images for virtual media
-└── screenshots/          # screenshots taken in the virtual console
-```
-
-Create the folders and your settings file, then start the containers:
-
-```
-mkdir -p app/idrac1 app/idrac2 media screenshots
-cp .env.example .env
-chmod 600 .env
-docker compose up -d idrac1
-```
-
-`APP_PATH`, `MEDIA_PATH` and `SCREENSHOTS_PATH` in `.env` change the base folders. `.env` also holds the host, user, password and ports of each iDRAC.
-
-The application inside the container runs as user and group `1000` by default (`USER_ID` and `GROUP_ID`). If your host user has a different ID (check with `id`), either set `USER_ID` and `GROUP_ID` on the containers to match it, or give the folders to the container user:
-
-```
-sudo chown -R 1000:1000 app media screenshots
-```
-
-To force a new download of the libraries, for example after an iDRAC firmware update, stop the container and empty its `/app` folder:
-
-```
-docker compose stop idrac1
-rm -rf app/idrac1/*
-docker compose start idrac1
-```
+* [Folder layout](docs/folder-layout.md): recommended folders, permissions and why each container needs its own `/app` folder
 
 ## Docker secrets
 
@@ -103,7 +65,7 @@ Instead of the `IDRAC_HOST`, `IDRAC_USER` and `IDRAC_PASSWORD` variables, the co
 docker compose -f docker-compose.secrets.example.yml up -d
 ```
 
-Create the files with your editor to keep the password out of your shell history. The container user (`USER_ID`, see [Folder layout](#folder-layout)) must be able to read them.
+Create the files with your editor to keep the password out of your shell history. The container user (`USER_ID`, see [Folder layout](docs/folder-layout.md)) must be able to read them.
 
 ## Security
 
@@ -164,4 +126,4 @@ The iDRAC 7 client needs the native library from `avctVMAPI_DLLLinux64.jar`, whi
   * Use "View" -> "Full Screen" to work around this issue
 * Keyboard layout can't be changed
 * Only one iDRAC server can be accessed with a single instance
-  * Run multiple containers to work around this issue (e.g. srv1.idrac.example.org, srv2.idrac.example.org), each with its own `/app` folder (see [Folder layout](#folder-layout))
+  * Run multiple containers to work around this issue (e.g. srv1.idrac.example.org, srv2.idrac.example.org), each with its own `/app` folder (see [Folder layout](docs/folder-layout.md))
