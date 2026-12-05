@@ -1,0 +1,30 @@
+# Example: one container shared by a team on a trusted network.
+# Read docs/security.md first.
+#
+# Add WEB_USER and WEB_PASSWORD to .env, set BIND_ADDRESS to the address of
+# this host, then:
+#
+#   docker compose -f docker-compose.shared.example.yml up -d
+#
+# The web interface is then served over HTTPS (https://<host>:5800) behind a
+# login page. The VNC port is not published.
+
+services:
+  idrac1:
+    image: thglex/idrac-legacy
+    restart: always
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${IDRAC1_WEB_PORT:-5800}:5800"
+    environment:
+      - IDRAC_HOST=${IDRAC1_HOST}
+      - IDRAC_USER=${IDRAC1_USER}
+      - IDRAC_PASSWORD=${IDRAC1_PASSWORD}
+      - SECURE_CONNECTION=1
+      - WEB_AUTHENTICATION=1
+      - WEB_AUTHENTICATION_USERNAME=${WEB_USER:?set WEB_USER in .env}
+      - WEB_AUTHENTICATION_PASSWORD=${WEB_PASSWORD:?set WEB_PASSWORD in .env}
+    volumes:
+      - ${APP_PATH:-./app}/idrac1:/app
+      - ${MEDIA_PATH:-./media}:/vmedia
+      - ${SCREENSHOTS_PATH:-./screenshots}:/screenshots
+      - ${CONFIG_PATH:-./config}/idrac1:/config
