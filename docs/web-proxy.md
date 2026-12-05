@@ -2,7 +2,7 @@
 
 Some legacy iDRAC firmware only offers SSLv3 and TLS 1.0 on its web interface. Current browsers refuse that connection (Firefox shows `SSL_ERROR_UNSUPPORTED_VERSION`). The optional `idrac1-web` and `idrac2-web` services start an nginx that talks to the iDRAC with the old protocol and serves the page over plain HTTP on `127.0.0.1`.
 
-The proper fix is an iDRAC firmware update, see the Dell release notes of your model. The proxy is a stopgap for units that cannot be updated yet.
+The proper fix is an iDRAC firmware update, see [Legacy iDRAC](legacy-idrac.md). The proxy is a stopgap for units that cannot be updated yet.
 
 ## Usage
 

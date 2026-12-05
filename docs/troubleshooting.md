@@ -33,7 +33,7 @@ While troubleshooting, set `restart: "no"` on the service to stop the restart lo
 
 ## Certificate dialog on iDRAC 7
 
-At start the client may ask "The connection to <host> is untrusted. Do you want to run the application?", with a reason such as "Certificate has expired". The default certificate of the iDRAC 7 tested here is self-signed and expired, and its owner does not match the address used to connect, so the client cannot trust it. Click **Run** to continue. If nobody answers, the dialog times out, the client closes and the container stops (and starts again when `restart: always` is set).
+At start the client may ask "The connection to <host> is untrusted. Do you want to run the application?", with a reason such as "Certificate has expired". The default certificate of the iDRAC 7 tested here is self-signed and expired, and its owner does not match the address used to connect, so the client cannot trust it. Click **Run** to continue. If nobody answers, the dialog times out, the client closes and the container stops (and starts again when `restart: always` is set). See [Legacy iDRAC](legacy-idrac.md#certificate) for what a certificate change can and cannot fix.
 
 ## Virtual Media on iDRAC 7
 
